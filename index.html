@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium or Perish — Australian Cinema 2007–2032</title>
+  <meta name="description" content="A data visualisation of the Australian cinema industry's response to streaming competition.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,700;9..144,900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="lib/vega.min.js"></script>
+  <script src="lib/vega-lite.min.js"></script>
+  <script src="lib/vega-embed.min.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER · Title plate
+     ============================================================ -->
+<header class="page-head">
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <div class="head-inner">
+    <p class="kicker">An industry visualisation · 2026</p>
+    <h1 class="masthead">Premium <em>or</em> Perish</h1>
+    <p class="dek">How four chains are betting on luxury to survive the streaming era: Twenty-five years of Australian cinema in twelve charts.</p>
+
+    <div class="head-meta">
+      <span class="byline">Aditya · Monash University · FIT2179</span>
+      <span class="sep">·</span>
+      <span class="byline">Data: IBISWorld J5513 + OpenStreetMap</span>
+    </div>
+  </div>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+</header>
+
+<!-- ============================================================
+     SECTION CONTROL · Year-range brush
+     ============================================================ -->
+<div class="control-bar" id="control-bar">
+  <div class="control-inner">
+    <div class="control-label">
+      <span class="control-eyebrow">Time period</span>
+      <span class="control-readout" id="year-readout">2010 — 2026</span>
+    </div>
+    <div class="control-slider">
+      <input type="range" id="year-min" min="2010" max="2026" step="1" value="2010" aria-label="start year">
+      <input type="range" id="year-max" min="2010" max="2026" step="1" value="2026" aria-label="end year">
+      <div class="slider-track"></div>
+      <div class="slider-range" id="slider-range"></div>
+    </div>
+    <p class="control-hint">Drag handles to filter the time-series charts (1, 7, 8, 11).</p>
+  </div>
+</div>
+
+<!-- ============================================================
+     INTRO ESSAY
+     ============================================================ -->
+<section class="intro">
+  <div class="prose">
+    <p class="lede"><span class="dropcap">I</span>n 2019, Australians went to the cinema 84.7 million times. By 2024, that number had collapsed to 49.2 million — a fall of nearly half in five years. Over the same period, subscriptions to streaming services climbed past 26 million, with Netflix, Disney+ and Stan offering most of what cinemas screen, on demand, at home, for the price of two tickets a month.</p>
+    <p>The Australian cinema industry's response has been to bet everything on a single strategy: <strong>premiumisation</strong>. Luxury reclining seats, gourmet dining, motion chairs, IMAX, ScreenX, Dolby Atmos. Charge more, deliver an experience streaming cannot. The Big Four chains: Hoyts, Event, Village Roadshow and Reading together hold 90% of the market, and they are racing to convert their multiplexes into something closer to upmarket restaurants with screens.</p>
+    <p>This visualisation traces that story in four acts: <em>The Fall</em>, where streaming undercuts the audience; <em>The Battlefield</em>, where four chains divide up what remains; <em>The Premium Pivot</em>, where chains charge more from fewer customers; and <em>The Future</em>, where forecasts are flat, family films carry the box office, and the industry settles into a roller-coaster equilibrium.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     ACT ONE · THE FALL
+     ============================================================ -->
+<section class="act" id="act-1">
+  <header class="act-head">
+    <span class="act-roman">Act One</span>
+    <h2 class="act-title">The Fall</h2>
+    <p class="act-dek">Setting up the threat. Two trajectories, moving in opposite directions, tell the central story of Australian filmgoing in the 2020s.</p>
+  </header>
+
+  <article class="chart-row layout-hero">
+    <figure class="card card-hero" data-chart="01">
+      <header class="card-head">
+        <span class="chart-num">01</span>
+        <div>
+          <h3 class="chart-title">The fall in admissions</h3>
+          <p class="chart-caption">Annual cinema admissions across Australia, 2010–2026. Two structural shocks — the 2020 pandemic shutdown and the 2023 Hollywood writers' strike — produced the two troughs visible at 22.0 million and 49.2 million.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-01"></div>
+      <footer class="card-foot">Sources: Screen Australia box office reports · IBISWorld J5513 · forecast years shown dashed</footer>
+    </figure>
+
+    <aside class="commentary">
+      <p class="commentary-eyebrow">What the chart shows</p>
+      <p class="commentary-quote">In 2019, Australian cinemas sold 84.7 million tickets. By 2024 the figure had collapsed to 49.2 million.</p>
+      <p>Two acute shocks compounded a structural decline already under way. The 2020 pandemic physically shuttered cinemas for months. The 2023 Hollywood writers' strike then froze the film pipeline, causing admissions to fall back even after the partial recovery of 2022–23.</p>
+      <p>The shaded band marks the post-COVID era. The dashed section is IBISWorld's forecast.</p>
+      <p>But the deeper cause isn't COVID. Over the same period, SVOD subscriptions in Australia grew to 26.6 million, which is nearly one subscription per household. Streaming reshaped what audiences expect from entertainment. The forecast doesn't return to 84.7 million because a large slice of that demand has permanently relocated to the living room. Consumer behaviors suggest that audience now look at going to the movies as an event. Anything that is lesser than Marvel can be watched on Netflix.</p>
+    </aside>
+  </article>
+
+  <article class="chart-row">
+    <figure class="card card-wide" data-chart="02">
+      <header class="card-head">
+        <span class="chart-num">02</span>
+        <div>
+          <h3 class="chart-title">Where the revenue comes from</h3>
+          <p class="chart-caption">Cinema industry revenue by product and service line, 2026 projection. Film screenings anchor the business at 57.6%, but food and beverage at 30% delivers the highest margin — and is the lever chains are pulling hardest.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-02"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>This breakdown shows how cinema's $1.4 billion is actually earned. <strong>Film tickets anchor the business at 57.6%</strong>, but they are also entirely dependent on what's showing and whether audiences are willing to leave home to see it.</p>
+        <p><strong>Food and beverages at 30%</strong> is where the strategic opportunity lies. It is high-margin, largely controllable, and grows with premiumisation: premium seats bring gourmet menus, licensed bars, and in-seat service that ordinary streaming can never replicate. The popcorn revenue is independent of the film being shown.</p>
+        <p>The <strong>'Other Services' sliver at 7.7%</strong>: cinema rentals, corporate events, private screenings. This has lead to an emerging diversification strategy. As ticket sales plateau, some chains are quietly turning their auditoriums into multi-purpose venues for private shows, theatre, or anything that may require a hall.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld J5513 products and services segmentation · 2026 projection</footer>
+    </figure>
+  </article>
+
+  <article class="chart-row">
+    <figure class="card card-wide" data-chart="02b">
+      <header class="card-head">
+        <span class="chart-num">02b</span>
+        <div>
+          <h3 class="chart-title">Who stopped going — and how much</h3>
+          <p class="chart-caption">Average annual cinema visits per person by age group, pre-pandemic (2019) versus current (2024). Every cohort has declined; 18–34 year olds show the steepest fall despite being the most engaged audience before the pandemic.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-02b"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>The <strong>18–34 group fell furthest</strong>. They were the heaviest users before COVID, and they are now the demographic most likely to hold Netflix, Disney+ and Amazon subscriptions simultaneously. For them, cinema is no longer the default option for watching a new film.</p>
+        <p>The <strong>50+ group has proved more resilient</strong>. Older Australians adopted streaming later and more slowly, and many still value the ritual of a cinema outing. They are becoming the industry's most reliable segment precisely because they are the hardest to poach.</p>
+        <p>This demographic divergence is reshaping how chains market their premium products. <strong>Gold Class and V-Max target the 35–49 professional</strong> who goes less often but spends more per visit, closing the revenue gap with fewer bodies in seats.</p>
+      </div>
+      <footer class="card-foot">Source: Screen Australia attendance data · IBISWorld J5513 major markets · visit rates estimated from reported admissions and ABS population data</footer>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================
+     ACT TWO · THE BATTLEFIELD
+     ============================================================ -->
+<section class="act" id="act-2">
+  <header class="act-head">
+    <span class="act-roman">Act Two</span>
+    <h2 class="act-title">The Battlefield</h2>
+    <p class="act-dek">Where the chains compete. Geography, footprint, and rank — who is gaining and who is losing.</p>
+  </header>
+
+  <article class="chart-row">
+    <figure class="card card-wide" data-chart="03">
+      <header class="card-head">
+        <span class="chart-num">03</span>
+        <div>
+          <h3 class="chart-title">Where cinemas cluster</h3>
+          <p class="chart-caption">Australian state choropleth showing cinemas per 100,000 residents (colour), overlaid with total enterprise count (circles).</p>
+        </div>
+      </header>
+      <div class="chart-mount chart-map" id="chart-03"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>The colour shows cinemas per 100,000 residents; the circles show the raw count of enterprises. Together, they reveal a tale of two Australias. <strong>NSW and Victoria hold 67% of all cinema businesses</strong> where the big four multiplexes concentrate alongside urban population.</p>
+        <p>Queensland and Western Australia are underserved relative to their population share, while the ACT and South Australia are reasonably covered. <strong>Tasmania and the Northern Territory sit nearly empty on this map</strong> — not because demand doesn't exist, but because the capital cost of a modern multiplex makes thin regional markets uneconomical for any of the Big Four.</p>
+        <p>The geographic imbalance also hints at the industry's future: expansion potential lies in underserved suburban corridors and regional growth centres, not in already-saturated CBD cores where chains already compete head-to-head.</p>
+      </div>
+      <footer class="card-foot">Sources: IBISWorld J5513, Australian Bureau of Statistics population estimates</footer>
+    </figure>
+  </article>
+
+  <article class="chart-row layout-matrix">
+    <figure class="card" data-chart="04">
+      <header class="card-head">
+        <span class="chart-num">04</span>
+        <div>
+          <h3 class="chart-title">Chain dominance across urban Australia</h3>
+          <p class="chart-caption">Dominant cinema chain at each major urban hub across QLD, NSW, VIC and SA, 2026. Vertical spikes encode screen count.</p>
+        </div>
+      </header>
+      <div class="chart-mount chart-map" id="chart-04"></div>
+      <div class="chain-legend-overlay">
+        <p class="chain-legend-title">Dominant chain</p>
+        <ul class="chain-legend-list">
+          <li><span class="chain-swatch" style="background:#7B1E1E"></span>EVT</li>
+          <li><span class="chain-swatch" style="background:#C9A961"></span>Hoyts</li>
+          <li><span class="chain-swatch" style="background:#2A9D8F"></span>Village</li>
+          <li><span class="chain-swatch" style="background:#1C2F4A"></span>Reading</li>
+          <li><span class="chain-swatch" style="background:#8C887E"></span>Palace</li>
+        </ul>
+      </div>
+      <footer class="card-foot">Source: chain websites · IBISWorld J5513 company profiles · OpenStreetMap cinema point locations</footer>
+    </figure>
+
+    <aside class="commentary">
+      <p class="commentary-eyebrow">Reading the map</p>
+      <p class="commentary-quote">Four chains divide the East Coast. Geography is destiny.</p>
+      <p><strong>Event Cinemas</strong> (burgundy) holds the major CBDs — Sydney, Brisbane, Adelaide, and inner Melbourne. Their CBD dominance reflects premium urban locations and strong point-of-sale brands.</p>
+      <p><strong>Hoyts</strong> (gold) controls suburban and regional hubs: Melbourne's inner ring, Perth-equivalents in Brisbane's north, and Canberra. This geographic spread is their strategic advantage — they reach beyond CBD traffic.</p>
+      <p><strong>Village</strong> (teal) anchors Melbourne's eastern and western suburbs, plus Gold Coast leisure destinations. Their model targets family-friendly leisure markets.</p>
+      <p><strong>Reading</strong> (navy) holds regional secondary cities: Albury, Bendigo, Rockhampton, and regional NSW. They own the towns the Big Three ignore.</p>
+      <p>This territorial carve-up is the result of decades of acquisition and deliberate expansion. In the streaming era, <strong>geography is a competitive moat</strong>: a cinema that is the only option within 20 km of a suburb doesn't need to fear Netflix replacing date night. Location still matters more than algorithm.</p>
+    </aside>
+  </article>
+
+  <article class="chart-row">
+    <figure class="card card-wide" data-chart="05">
+      <header class="card-head">
+        <span class="chart-num">05</span>
+        <div>
+          <h3 class="chart-title">The Hoyts overtake</h3>
+          <p class="chart-caption">Market share rank for the five largest cinema chains, 2013–2026. Event held the top position for two decades until Hoyts overtook in 2021–22.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-05"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>Each line traces one chain's rank in Australian cinema market share over thirteen years. For most of that time, <strong>Event Cinemas sat at number one</strong> — a legacy of dominant CBD locations and the prestige of the Event brand built up since 1910.</p>
+        <p>After COVID Lockdown, <strong>CBDs emptied</strong>; work-from-home kept people in suburbs. Hoyts, with its more distributed suburban and regional footprint, recovered faster and overtook Event in 2021–22 — a lead it has since extended. </p>
+        <p>Village and Reading have been broadly stable, holding their respective niches. <strong>The churn at the top is the key signal</strong>: in a shrinking market, footprint and location strategy matter more than brand heritage. Whoever owns the suburbs owns the recovery.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld J5513 company profiles</footer>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================
+     ACT THREE · THE PREMIUM PIVOT
+     ============================================================ -->
+<section class="act" id="act-3">
+  <header class="act-head">
+    <span class="act-roman">Act Three</span>
+    <h2 class="act-title">The Premium Pivot</h2>
+    <p class="act-dek">The strategic response. If audiences are smaller, each visit must be worth more.</p>
+  </header>
+
+  <article class="chart-row layout-matrix">
+    <figure class="card" data-chart="06">
+      <header class="card-head">
+        <span class="chart-num">06</span>
+        <div>
+          <h3 class="chart-title">The premium arms race</h3>
+          <p class="chart-caption">Which chains offer which premium formats. Each chain has built its own walled garden of branded experiences.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-06"></div>
+      <footer class="card-foot">Source: chain websites, hand-curated · accurate to early 2026</footer>
+    </figure>
+
+    <aside class="commentary">
+      <p class="commentary-eyebrow">Reading the matrix</p>
+      <p>Event Cinemas runs the broadest premium portfolio — five formats covering luxury seating, large-format, panoramic and motion. Village concentrates on luxury (Gold Class, Vpremium) and large-format (V-Max). Hoyts owns motion seating outright via D-BOX.</p>
+      <p>Notice the empty rows for Palace: their differentiation is curated programming, not technology. They compete in the independent-cinema niche the Big Four largely ignore.</p>
+      <p>The matrix as a whole shows premium not as a single product but as a <strong>fragmented landscape of branded experiences</strong>, each chain hoping its particular combination will outlast the others.</p>
+      <p><strong>Palace Cinemas' approach is worth watching closely.</strong> By screening foreign-language films, indie arthouse, restored classics, and live opera simulcasts, they offer something no streaming algorithm can replicate: a curated programme built by human taste. It is the other path to survival — and it doesn't require a single recliner seat.</p>
+    </aside>
+  </article>
+
+  <article class="chart-row layout-pair">
+    <figure class="card" data-chart="07">
+      <header class="card-head">
+        <span class="chart-num">07</span>
+        <div>
+          <h3 class="chart-title">Fewer customers, paying more</h3>
+          <p class="chart-caption">Annual average ticket price plotted against total admissions, 2013–2026. The trajectory moves up and to the left.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-07"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>Each dot is a year; the line connects them in chronological order. Reading the trajectory tells the entire story of the premium strategy: from 2013 to 2019, both ticket prices and admissions were broadly stable. Then 2020 — the near-vertical plunge. Then a partial bounce, and then a sustained drift <strong>up and to the left</strong>: fewer people, paying more.</p>
+        <p>The average ticket price has risen from roughly $15 in 2013 to over $22 by 2026 — <strong>an increase that is not simply inflation</strong>. Premium formats (IMAX, Gold Class, D-BOX) command $30–$50 per seat, pulling the average upward even as standard tickets are discounted for students and pensioners.</p>
+        <p>The unresolved question this chart poses: <strong>how far up and left can the trajectory go?</strong> There is a ceiling on what a smaller audience will pay, and a floor below which the industry cannot sustain its 555 venues and 11,800 employees.</p>
+      </div>
+      <footer class="card-foot">Sources: Screen Australia, IBISWorld · ticket prices estimated from industry revenue and admissions</footer>
+    </figure>
+
+    <figure class="card" data-chart="08">
+      <header class="card-head">
+        <span class="chart-num">08</span>
+        <div>
+          <h3 class="chart-title">The food and beverage shift</h3>
+          <p class="chart-caption">Revenue composition, 2013–2026. Film screenings still anchor revenue but food and drink are taking share, year over year.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-08"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>This chart shows the same revenue total as Chart 02, but tracked over time. Use the year filter above to watch the shift unfold. <strong>Film screening revenue swings with each blockbuster cycle</strong>. You can see the pandemic troughs and the partial recoveries. Food and beverage has moved in the same direction, but with less volatility.</p>
+        <p>What matters is the <strong>relative share</strong>. Post-COVID, F&B has stabilised at around 30% of revenue because premium in-seat dining and licensed bars drive far higher spend per visitor than the traditional counter-service concession.</p>
+        <p>This revenue mix shift reveals the deeper logic of premiumisation: <strong>gradually transform cinema from a ticket-selling business into a hospitality business that also screens films</strong>. The food and drink don't need a blockbuster. They just need bodies in the seats — and that is a more defensible position than one dependent on what Warner Bros. releases each quarter.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld J5513 products and services segmentation</footer>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================
+     ACT FOUR · THE FUTURE
+     ============================================================ -->
+<section class="act" id="act-4">
+  <header class="act-head">
+    <span class="act-roman">Act Four</span>
+    <h2 class="act-title">The Future</h2>
+    <p class="act-dek">Who is left going to the cinema, what they pay to see, and how the industry settles into its post-COVID equilibrium.</p>
+  </header>
+
+  <article class="chart-row layout-pair">
+    <figure class="card" data-chart="09">
+      <header class="card-head">
+        <span class="chart-num">09</span>
+        <div>
+          <h3 class="chart-title">Who pays, and how much</h3>
+          <p class="chart-caption">Cinema revenue contribution and estimated per-visit spend by audience age band.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-09"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>The bars show which age group contributes the most total revenue; the secondary markers show estimated per-visit spend. They tell different stories. <strong>The 18–34 group leads on total revenue at 36.9%</strong> — simply because they are the largest attending segment in absolute numbers, even after their post-COVID drop.</p>
+        <p>But <strong>35–49 year olds spend the most per visit</strong>. They are established professionals unlikely to qualify for concession discounts, and they are the prime target for Gold Class, V-Max and premium dining upsells. One 35-year-old spending $60 on a Gold Class ticket and a cheese board replaces two budget admissions.</p>
+        <p>The <strong>50+ cohort is quietly becoming more important</strong> as total attendance contracts. Their per-visit spend is lower (pension card discounts, standard seats), but they attend more reliably — less affected by blockbuster cycles and more resistant to cancelling cinema habits for an extra streaming subscription.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld major markets segmentation · per-visit spend estimated</footer>
+    </figure>
+
+    <figure class="card" data-chart="10">
+      <header class="card-head">
+        <span class="chart-num">10</span>
+        <div>
+          <h3 class="chart-title">The films that still sell tickets</h3>
+          <p class="chart-caption">Top Australian box-office grossers, 2021–2024. Family animation has the most consistent draw across the period.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-10"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>These are the films that actually moved people off their couches. Look closely at what they share: <strong>spectacle that demands scale</strong> (Avatar, Top Gun, Spider-Man), <strong>cultural events that demanded participation</strong> (Barbie and Oppenheimer — the Barbenheimer phenomenon of 2023), and <strong>family animation with near-universal appeal</strong> (Inside Out 2, Moana 2).</p>
+        <p>Streaming platforms have captured the mid-budget drama, the genre thriller, the prestige limited series. <strong>What's left for cinemas is the experience that cannot be replicated at home</strong>: a 20-metre screen, a shared audience, a cultural moment. These top grossers are effectively proof of concept for the "event cinema" thesis.</p>
+        <p>Family animation deserves a separate note: children cannot pick their own streaming service, and parents still bring kids to the cinema for new releases. <strong>Upcoming titles — Zootopia 2, Toy Story 5, Shrek 5, Frozen 3</strong> — provide a degree of box office certainty that adult dramas no longer can.</p>
+      </div>
+      <footer class="card-foot">Source: Screen Australia box office reports · approximate</footer>
+    </figure>
+  </article>
+
+  <article class="chart-row layout-pair">
+    <figure class="card" data-chart="11">
+      <header class="card-head">
+        <span class="chart-num">11</span>
+        <div>
+          <h3 class="chart-title">Industry revenue, 2008–2032</h3>
+          <p class="chart-caption">Twenty-five years of inflation-adjusted revenue. The forecast period shows the industry settling far below its mid-2010s peak.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-11"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>This is the long view — twenty-five years of inflation-adjusted revenue. The <strong>pre-pandemic peak in 2015-16 reached $2.45 billion</strong>. After the catastrophic closures of 2020 and 2021, the industry bounced back, but the recovery stalled well short of the old high, topping out around $1.47 billion in 2022-23 before beginning a slow descent.</p>
+        <p>The 2021-26 CAGR of 9.4% sounds impressive — but <strong>it is almost entirely a rebound from near-zero COVID revenue</strong>, not genuine growth. The real story is in the 2026-31 forecast: a CAGR of just 0.7%, settling at roughly $1.44 billion by 2031.</p>
+        <p><strong>This is not a recovery. It is a reset.</strong> The industry is settling into a new equilibrium — smaller, more expensive, more premium — that operates at about 60% of its 2015-16 scale. The question for the chains investing hundreds of millions in recliner upgrades is whether the maths works at that permanent level.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld J5513 industry data · 2025-26 dollars</footer>
+    </figure>
+
+    <figure class="card" data-chart="12">
+      <header class="card-head">
+        <span class="chart-num">12</span>
+        <div>
+          <h3 class="chart-title">Roller coaster</h3>
+          <p class="chart-caption">Cinema's volatility–growth profile compared with neighbouring entertainment industries. High variance, modest growth.</p>
+        </div>
+      </header>
+      <div class="chart-mount" id="chart-12"></div>
+      <div class="chart-narrative">
+        <span class="chart-narrative-eyebrow">The takeaway</span>
+        <p>This quadrant positions industries by two axes: revenue growth (left–right) relative to GDP, and revenue volatility (bottom–top). Cinema sits in the <strong>'Roller Coaster' zone</strong> — above-GDP growth since 2021 (largely the post-pandemic rebound) but with some of the highest revenue variance of any industry in this sector.</p>
+        <p>Compare cinema to the 'Blue Chip' cluster: steady growth, low volatility. Cinema cannot get there. <strong>The business is structurally tied to film release schedules, consumer mood, and global events it cannot control</strong> — a writers' strike, a pandemic, a cost-of-living crisis. Each of these has proven capable of collapsing revenue by double digits in a single year.</p>
+        <p>The premium strategy is partly <strong>an attempt to reduce this volatility</strong>. A loyal Gold Class customer who has booked a $50 seat for a date night is less likely to cancel than someone who might decide to stream the same film next month. Premiumisation doesn't just raise revenue — it seeks to smooth the roller coaster into something closer to a steady climb.</p>
+      </div>
+      <footer class="card-foot">Source: IBISWorld industry comparator matrix</footer>
+    </figure>
+  </article>
+</section>
+
+<!-- ============================================================
+     FOOTER · Methodology + sources
+     ============================================================ -->
+<footer class="page-foot">
+  <div class="foot-inner">
+    <div class="foot-col">
+      <h4 class="foot-h">Authorship</h4>
+      <p>Aditya · Monash University · Bachelor of Computer Science</p>
+      <p>Submitted for FIT2179 Data Visualisation 2, Semester 1 2026.</p>
+    </div>
+
+    <div class="foot-col">
+      <h4 class="foot-h">Data sources</h4>
+      <ul class="foot-list">
+        <li><strong>IBISWorld J5513:</strong> Cinemas in Australia industry report, November 2025. Revenue, market share, demographic and cost-structure data. https://my.ibisworld.com/au/en/industry/j5513/at-a-glance?entityId=636</li>
+        <li><strong>OpenStreetMap:</strong> Cinema point locations via Overpass API (<code>amenity=cinema</code>), Australia, queried May 2026.</li>
+        <li><strong>Screen Australia:</strong> Box office reports and attendance data, 2010–2024. https://www.screenaustralia.gov.au/fact-finders/cinema/box-office-reports</li>
+        <li><strong>Chain websites:</strong> Hoyts, Event Cinemas, Village
+      </ul>
+    </div>
+
+    <div class="foot-col">
+      <h4 class="foot-h">Acknowledgements</h4>
+      <p>Charts built in Vega-Lite 5. Page styling original. Some quantitative figures (per-visit spend, average ticket price, individual film grosses) are estimated from publicly reported revenue and admissions data and are flagged in chart captions.</p>
+      <p>AI assistance used for drafting and code review per Monash Learn HQ policy.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
